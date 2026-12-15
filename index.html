@@ -1,645 +1,533 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" ng-app="trustedTesterApp">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DHS Section 508 Trusted Tester Reporting Dashboard</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 508 Insight Dashboard</title>
+ 
 
-    <!-- 1. Synchronously Load AngularJS inside head to prevent bootstrapping race conditions -->
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
-
-    <!-- 2. Declare Module, Directives, and Controller -->
-    <script>
-        var app = angular.module('trustedTesterApp', []);
-
-        // Custom Directive to safely stream loaded files (JSON/CSV text or images) directly into the Angular context
-        app.directive('onReadFile', ['$parse', function ($parse) {
-            return {
-                restrict: 'A',
-                link: function (scope, element, attrs) {
-                    var fn = $parse(attrs.onReadFile);
-                    element.on('change', function (onChangeEvent) {
-                        var reader = new FileReader();
-                        var file = (onChangeEvent.srcElement || onChangeEvent.target).files[0];
-                        if (!file) return;
-
-                        var fileName = file.name;
-                        var fileExt = fileName.split('.').pop().toLowerCase();
-
-                        reader.onload = function (onLoadEvent) {
-                            scope.$apply(function () {
-                                fn(scope, {
-                                    $fileContent: onLoadEvent.target.result,
-                                    $fileExt: fileExt,
-                                    $fileName: fileName
-                                });
-                            });
-                        };
-
-                        // Detect if upload is an image or a text dataset
-                        if (fileExt === 'png' || fileExt === 'jpg' || fileExt === 'jpeg' || fileExt === 'gif') {
-                            reader.readAsDataURL(file);
-                        } else {
-                            reader.readAsText(file);
-                        }
-
-                        // Clear element value so same file can be loaded consecutively
-                        element[0].value = '';
-                    });
-                }
-            };
-        }]);
-
-        app.controller('TesterController', ['$scope', function($scope) {
-            $scope.testData = [];
-            $scope.filterCriteria = { result: '' };
-            $scope.statusMessage = "No dataset currently loaded. Please load your baseline JSON or CSV file.";
-
-            // Safe trigger replacing inline onchange/onclick element selectors
-            $scope.triggerClick = function(id) {
-                var element = document.getElementById(id);
-                if (element) {
-                    element.click();
-                }
-            };
-
-            $scope.isChildRow = function(row) {
-                return row['issue no'] && String(row['issue no']).indexOf('(Child)') !== -1;
-            };
-
-            $scope.customFilter = function(item) {
-                if (!$scope.filterCriteria.result) return true;
-                return item['test result'] === $scope.filterCriteria.result;
-            };
-
-            // Helper to strip troublesome non-printable characters that break browser JSON parsing
-            function sanitizeText(str) {
-                if (str === undefined || str === null) return '';
-                var s = String(str);
-                // Strip control characters (0x00-0x08, 0x0B, 0x0C, 0x0E-0x1F, 0x7F-0x9F) but preserve normal carriage returns/newlines
-                return s.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\u2028\u2029]/g, '');
-            }
-
-            // Helper to escape raw HTML sequences inside output documents
-            function escapeHtml(str) {
-                if (str === undefined || str === null) return '';
-                return sanitizeText(str)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&#039;");
-            }
-
-            // Builds a clean, sanitized deep copy of current evaluation scope
-            function getSanitizedData() {
-                var cleanDataset = [];
-                angular.forEach($scope.testData, function(row) {
-                    var cleanRow = {};
-                    angular.forEach(row, function(value, key) {
-                        if (key === 'screenshot') {
-                            // Keep native Base64 stream intact
-                            cleanRow[key] = value;
-                        } else {
-                            cleanRow[key] = sanitizeText(value);
-                        }
-                    });
-                    cleanDataset.push(cleanRow);
-                });
-                return cleanDataset;
-            }
-
-            // Safe unified dataset import handler
-            $scope.importData = function(fileContent, fileExt, fileName) {
-                try {
-                    var parsed = [];
-                    if (fileExt === 'json') {
-                        parsed = JSON.parse(fileContent);
-                    } else if (fileExt === 'csv') {
-                        parsed = parseCsv(fileContent);
-                    } else {
-                        alert("Unsupported file format. Please upload a .json or .csv file.");
-                        return;
-                    }
-
-                    if (!angular.isArray(parsed)) {
-                        if (parsed.testData && angular.isArray(parsed.testData)) {
-                            parsed = parsed.testData;
-                        } else {
-                            throw new Error("Invalid format: imported data must be a list of records.");
-                        }
-                    }
-
-                    // Normalize properties to map safely against the dashboard schema
-                    angular.forEach(parsed, function(row) {
-                        row['issue no'] = sanitizeText(row['issue no'] || row['Issue No'] || '');
-                        row['testID'] = sanitizeText(row['testID'] || row['Test ID'] || '');
-                        row['test name'] = sanitizeText(row['test name'] || row['Test Name'] || '');
-                        row['test condition'] = sanitizeText(row['test condition'] || row['Test Condition'] || '');
-                        row['test result'] = sanitizeText(row['test result'] || row['Test Result'] || '[PLACEHOLDER: PASS/FAIL/DNA/NOT TESTED]');
-                        row['comments'] = sanitizeText(row['comments'] || row['Comments'] || '');
-                        row['browser type'] = sanitizeText(row['browser type'] || row['Browser Type'] || row['Browser'] || '');
-                        row['location'] = sanitizeText(row['location'] || row['Location'] || '');
-                        row['screenshot'] = row['screenshot'] || row['Screenshot'] || '';
-                        row['Global issue'] = sanitizeText(row['Global issue'] || row['Global'] || '[PLACEHOLDER: True/False]');
-                        row['draft'] = sanitizeText(row['draft'] || row['Draft'] || '[PLACEHOLDER: True/False]');
-                    });
-
-                    $scope.testData = parsed;
-                    $scope.statusMessage = "Successfully imported " + parsed.length + " records from " + fileName;
-                } catch (e) {
-                    alert("Error parsing file: " + e.message);
-                }
-            };
-
-            // Image attachment upload handlers
-            $scope.importImage = function(fileContent, row) {
-                row.screenshot = fileContent;
-                $scope.statusMessage = "Screenshot updated for Test ID " + row.testID;
-            };
-
-            $scope.removeImage = function(row) {
-                row.screenshot = "[PLACEHOLDER: Path to Screenshot]";
-                $scope.statusMessage = "Screenshot removed for Test ID " + row.testID;
-            };
-
-            $scope.hasImage = function(row) {
-                return row['screenshot'] && String(row['screenshot']).indexOf('data:image/') === 0;
-            };
-
-            // Sub-ticket child row insertion
-            $scope.addChildIssue = function(parentRow) {
-                var originalIndex = $scope.testData.indexOf(parentRow);
-                var parentNo = String(parentRow['issue no']).replace(" (Child)", "");
-
-                var childRow = {
-                    "issue no": parentNo + " (Child)",
-                    "testID": parentRow['testID'],
-                    "test name": parentRow['test name'],
-                    "test condition": parentRow['test condition'],
-                    "test result": "[PLACEHOLDER: PASS/FAIL/DNA/NOT TESTED]",
-                    "comments": "",
-                    "browser type": "",
-                    "location": "",
-                    "screenshot": "[PLACEHOLDER: Path to Screenshot]",
-                    "Global issue": "[PLACEHOLDER: True/False]",
-                    "draft": "[PLACEHOLDER: True/False]"
-                };
-
-                $scope.testData.splice(originalIndex + 1, 0, childRow);
-                $scope.statusMessage = "Added child row for Test ID " + parentRow['testID'];
-            };
-
-            $scope.removeChildIssue = function(row) {
-                var originalIndex = $scope.testData.indexOf(row);
-                if (originalIndex !== -1) {
-                    $scope.testData.splice(originalIndex, 1);
-                    $scope.statusMessage = "Removed child row.";
-                }
-            };
-
-            // RFC 4180 standard manual CSV parser
-            function parseCsv(text) {
-                var lines = [];
-                var row = [""];
-                var inQuotes = false;
-                for (var i = 0; i < text.length; i++) {
-                    var c = text[i];
-                    var next = text[i+1];
-                    if (c === '"') {
-                        if (inQuotes && next === '"') { row[row.length - 1] += '"'; i++; } 
-                        else { inQuotes = !inQuotes; }
-                    } else if (c === ',' && !inQuotes) {
-                        row.push('');
-                    } else if ((c === '\r' || c === '\n') && !inQuotes) {
-                        if (c === '\r' && next === '\n') { i++; }
-                        lines.push(row); row = [''];
-                    } else {
-                        row[row.length - 1] += c;
-                    }
-                }
-                if (row.length > 1 || row[0] !== '') { lines.push(row); }
-                if (lines.length < 2) return [];
-
-                var headers = lines[0].map(function(h) { return h.trim(); });
-                var records = [];
-                for (var r = 1; r < lines.length; r++) {
-                    if (lines[r].length < headers.length && lines[r].join('').trim() === '') continue;
-                    var record = {};
-                    for (var h = 0; h < headers.length; h++) {
-                        record[headers[h]] = lines[r][h] || "";
-                    }
-                    records.push(record);
-                }
-                return records;
-            }
-
-            function downloadFile(content, fileName, contentType) {
-                var a = document.createElement("a");
-                var file = new Blob([content], {type: contentType});
-                a.href = URL.createObjectURL(file);
-                a.download = fileName;
-                a.click();
-            }
-
-            $scope.saveAsJson = function() {
-                var cleanData = getSanitizedData();
-                var jsonString = angular.toJson(cleanData, 2);
-                downloadFile(jsonString, 'trusted_tester_results.json', 'application/json');
-            };
-
-            $scope.saveAsCsv = function() {
-                var cleanData = getSanitizedData();
-                var headers = [
-                    "issue no", "testID", "test name", "test condition", "test result", 
-                    "comments", "browser type", "location", "screenshot", "Global issue", "draft"
-                ];
-                var csvContent = headers.join(",") + "\r\n";
-
-                angular.forEach(cleanData, function(row) {
-                    var line = headers.map(function(header) {
-                        var val = row[header] !== undefined && row[header] !== null ? String(row[header]) : '';
-                        if (val.indexOf('"') !== -1 || val.indexOf(',') !== -1 || val.indexOf('\n') !== -1 || val.indexOf('\r') !== -1) {
-                            val = '"' + val.replace(/"/g, '""') + '"';
-                        }
-                        return val;
-                    });
-                    csvContent += line.join(",") + "\r\n";
-                });
-                downloadFile(csvContent, 'trusted_tester_results.csv', 'text/csv;charset=utf-8;');
-            };
-
-            $scope.saveAsHtml = function() {
-                var cleanData = getSanitizedData();
-                var htmlContent = "<!DOCTYPE html>\n" +
-                "<html lang=\"en\">\n" +
-                "<head>\n" +
-                "    <meta charset=\"UTF-8\">\n" +
-                "    <title>Section 508 Compliance Evaluation Report</title>\n" +
-                "    <style>\n" +
-                "        body { font-family: sans-serif; padding: 20px; color: #000; background-color: #fff; }\n" +
-                "        h1 { color: #003366; border-bottom: 2px solid #003366; padding-bottom: 10px; }\n" +
-                "        table { width: 100%; border-collapse: collapse; margin-top: 20px; }\n" +
-                "        caption { font-size: 1.2rem; font-weight: bold; text-align: left; color: #003366; margin-bottom: 10px; }\n" +
-                "        th, td { border: 1px solid #767676; padding: 8px; text-align: left; vertical-align: top; }\n" +
-                "        th { background-color: #003366; color: #ffffff; }\n" +
-                "        .child-row { background-color: #f9f9f9; font-style: italic; }\n" +
-                "        img { max-width: 250px; height: auto; border: 1px solid #ccc; }\n" +
-                "    </style>\n" +
-                "</head>\n" +
-                "<body>\n" +
-                "    <h1>Section 508 Compliance Evaluation Report</h1>\n" +
-                "    <table>\n" +
-                "        <caption>Completed Audit Matrix</caption>\n" +
-                "        <thead>\n" +
-                "            <tr>\n" +
-                "                <th scope=\"col\">Issue No</th>\n" +
-                "                <th scope=\"col\">Test ID</th>\n" +
-                "                <th scope=\"col\">Test Name</th>\n" +
-                "                <th scope=\"col\">Test Condition</th>\n" +
-                "                <th scope=\"col\">Result</th>\n" +
-                "                <th scope=\"col\">Comments</th>\n" +
-                "                <th scope=\"col\">Browser</th>\n" +
-                "                <th scope=\"col\">Location</th>\n" +
-                "                <th scope=\"col\">Global</th>\n" +
-                "                <th scope=\"col\">Draft</th>\n" +
-                "                <th scope=\"col\">Screenshot Attached</th>\n" +
-                "            </tr>\n" +
-                "        </thead>\n" +
-                "        <tbody>\n";
-
-                angular.forEach(cleanData, function(item) {
-                    var isChild = item['issue no'] && String(item['issue no']).indexOf('(Child)') !== -1;
-                    var rowClass = isChild ? ' class="child-row"' : '';
-
-                    var imgHtml = "No image";
-                    if (item.screenshot && String(item.screenshot).indexOf('data:image/') === 0) {
-                        imgHtml = "<img src=\"" + item.screenshot + "\" alt=\"Audit evidence for " + escapeHtml(item.testID) + "\">";
-                    }
-
-                    htmlContent += "            <tr" + rowClass + ">\n" +
-                    "                <td>" + (escapeHtml(item['issue no']) || '') + "</td>\n" +
-                    "                <td><strong>" + (escapeHtml(item.testID) || '') + "</strong></td>\n" +
-                    "                <td>" + (escapeHtml(item['test name']) || '') + "</td>\n" +
-                    "                <td>" + (escapeHtml(item['test condition']) || '') + "</td>\n" +
-                    "                <td><strong>" + (escapeHtml(item['test result']) || '') + "</strong></td>\n" +
-                    "                <td>" + (escapeHtml(item.comments) || '') + "</td>\n" +
-                    "                <td>" + (escapeHtml(item['browser type']) || '') + "</td>\n" +
-                    "                <td>" + (escapeHtml(item.location) || '') + "</td>\n" +
-                    "                <td>" + (escapeHtml(item['Global issue']) || '') + "</td>\n" +
-                    "                <td>" + (escapeHtml(item.draft) || '') + "</td>\n" +
-                    "                <td>" + imgHtml + "</td>\n" +
-                    "            </tr>\n";
-                });
-
-                htmlContent += "        </tbody>\n" +
-                "    </table>\n" +
-                "</body>\n" +
-                "</html>";
-
-                downloadFile(htmlContent, 'trusted_tester_report.html', 'text/html');
-            };
-        }]);
-    </script>
-
-    <style>
-        /* CSS Variables & High Contrast Layout Themes (WCAG 1.4.3) */
-        :root {
-            --navy-blue: #003366;
-            --focus-orange: #d93d00;
-            --text-dark: #000000;
-            --light-bg: #f4f4f4;
-            --border-grey: #767676;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            color: var(--text-dark);
-            background-color: var(--light-bg);
-            margin: 0;
-            padding: 20px;
-            line-height: 1.5;
-        }
-        main {
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: var(--navy-blue);
-            border-bottom: 2px solid var(--navy-blue);
-            padding-bottom: 10px;
-        }
-        .skip-link {
-            position: absolute;
-            top: -100px;
-            left: 0;
-            background: #ffffff;
-            color: var(--navy-blue);
-            padding: 10px;
-            z-index: 100;
-            font-weight: bold;
-            border: 2px solid var(--navy-blue);
-        }
-        .skip-link:focus {
-            top: 10px;
-            left: 10px;
-            outline: 3px solid var(--focus-orange);
-        }
-        .controls {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            padding: 15px;
-            background-color: #e6f2ff;
-            border: 1px solid #cce0ff;
-            border-radius: 5px;
-        }
-        .control-group {
-            display: flex;
-            flex-direction: column;
-        }
-        label {
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-        input[type="file"], select, button {
-            padding: 8px;
-            font-size: 1rem;
-            border: 1px solid var(--border-grey);
-            border-radius: 4px;
-        }
-        button {
-            background-color: var(--navy-blue);
-            color: #ffffff;
-            border: 1px solid var(--navy-blue);
-            cursor: pointer;
-            font-weight: bold;
-        }
-        button:hover, button:focus {
-            background-color: #001f44;
-            outline: 3px solid var(--focus-orange);
-            outline-offset: 2px;
-        }
-        .btn-child { 
-            background-color: #006600; 
-            border: 1px solid #004400; 
-            font-size: 0.85rem; 
-            padding: 6px; 
-            margin-bottom: 5px; 
-            width: 100%; 
-        }
-        .btn-child:hover, .btn-child:focus { 
-            background-color: #004400; 
-        }
-        .btn-remove { 
-            background-color: #cc0000; 
-            border: 1px solid #990000; 
-            font-size: 0.85rem; 
-            padding: 6px; 
-            width: 100%; 
-        }
-        .btn-remove:hover, .btn-remove:focus { 
-            background-color: #990000; 
-        }
-        table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            margin-top: 20px; 
-        }
-        caption { 
-            font-size: 1.25rem; 
-            font-weight: bold; 
-            text-align: left; 
-            margin-bottom: 10px; 
-            color: var(--navy-blue); 
-        }
-        th, td { 
-            border: 1px solid #cccccc; 
-            padding: 8px; 
-            text-align: left; 
-            vertical-align: top; 
-        }
-        th { 
-            background-color: var(--navy-blue); 
-            color: #ffffff; 
-        }
-        .child-row { 
-            background-color: #f9f9f9; 
-        }
-        .editable-input { 
-            width: 100%; 
-            padding: 5px; 
-            box-sizing: border-box; 
-            border: 1px solid var(--border-grey); 
-            border-radius: 3px; 
-            margin-bottom: 5px; 
-        }
-        .img-preview { 
-            max-width: 150px; 
-            height: auto; 
-            display: block; 
-            border: 1px solid #ccc; 
-            margin-bottom: 5px; 
-        }
-        .btn-img { 
-            background-color: #444; 
-            font-size: 0.85rem; 
-            padding: 6px; 
-            width: 100%; 
-            margin-bottom: 5px; 
-            border: 1px solid #222; 
-        }
-        .btn-img:hover, .btn-img:focus { 
-            background-color: #222; 
-        }
-        input:focus, select:focus, textarea:focus, button:focus {
-            outline: 3px solid var(--focus-orange);
-            outline-offset: 2px;
-        }
-        .sr-only { 
-            position: absolute; 
-            left: -10000px; 
-            top: auto; 
-            width: 1px; 
-            height: 1px; 
-            overflow: hidden; 
-        }
-    </style>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <link rel="stylesheet" href="css/baseSID.css">
+  <script src="js/mainSID.js" defer></script>  
 </head>
+
 <body ng-controller="TesterController">
-    <!-- Skip navigation links strictly conform with Section 508 standards -->
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="container">
 
-    <main id="main-content">
-        <h1>DHS Section 508 Compliant Testing Dashboard</h1>
+  <header>
+    <h1>Section 508 Insight Dashboard</h1>
+	 <span> Version 1.0.0 </span>
+    <p>Import, review, edit, and export Section 508 Trusted Tester results.</p>
+	
+  </header>
 
-        <div class="controls">
-            <!-- Loading controls with strict explicit label tags -->
-            <div class="control-group">
-                <label id="fileUploadLabel" for="fileUpload">1. Load Data (JSON or CSV)</label>
-                <div style="display:flex; gap: 10px;">
-                    <!-- Native file handler tied back securely to safe AngularJS directive -->
-                    <input type="file" id="fileUpload" accept=".json,.csv" aria-describedby="fileUploadLabel" style="display:none;" on-read-file="importData($fileContent, $fileExt, $fileName)">
-                    <button type="button" ng-click="triggerClick('fileUpload')" aria-label="Open file browser to load dataset">Load File...</button>
-                </div>
-            </div>
+  <!-- Instructions hide after a JSON or CSV file is imported. -->
+  <section class="panel guide" ng-if="!fileLoaded">
+    <div class="panel-content">
+      <h2>Quick Start Guide</h2>
+      <ol>
+        <li>Import a JSON or CSV audit file under Import / Export Controls.</li>
+        <li>Complete required tester and product information.</li>
+        <li>Review each test row and select PASS, FAIL, DNA, or NOT TESTED.</li>
+		<li>Add plain-English comments, browser, location, screenshots, and remediation details as needed.</li>
+        <li>Use the result filter or test-condition search to focus your review.</li>
+        <li>Select + Child when the same test condition applies to another location.</li>
+        <li>Review the Impact Analysis Summary for failed-result impacts.</li>
+        <li>Save JSON, export CSV, or export a final HTML report.</li>
+		<li> For details check <a href="./resources/instruction-manual.docx"> Instruction Manual </a> </li>
+      </ol>
+      <div class="note">
+        Complete applicable manual Trusted Tester testing before final reporting.
+      </div>
+    </div>
+  </section>
 
-            <div class="control-group">
-                <label id="resultFilterLabel" for="resultFilter">2. Filter by Test Result</label>
-                <select id="resultFilter" ng-model="filterCriteria.result" aria-describedby="resultFilterLabel">
-                    <option value="">None (Show All)</option>
-                    <option value="PASS">PASS</option>
-                    <option value="FAIL">FAIL</option>
-                    <option value="DNA">DNA</option>
-                    <option value="NOT TESTED">NOT TESTED</option>
+  <section class="panel">
+    <div class="panel-header"
+         role="button"
+         tabindex="0"
+         ng-click="toggle('actions')"
+         ng-keydown="key($event,'actions')"
+         ng-attr-aria-expanded="{{sections.actions}}">
+      <span>1. Import / Export Controls</span>
+      <span>{{sections.actions ? '▲' : '▼'}}</span>
+    </div>
+
+    <div class="panel-content" ng-show="sections.actions">
+      <div class="controls">
+        <div class="file">
+          <button tabindex=1 class="primary" ng-if="!fileLoaded" type="button">Import JSON Audit Database</button>
+          <input type="file"
+                 accept=".json,application/json"
+                 aria-label="Import JSON audit database"
+                 on-file-select="loadJson($fileContent)">
+        </div>
+
+        <div class="file">
+          <button class="primary" ng-if="!fileLoaded" type="button">Import CSV Results Table</button>
+          <input type="file"
+                 accept=".csv,text/csv"
+                 aria-label="Import CSV results table"
+                 on-file-select="loadCsv($fileContent)">
+        </div>
+
+        <button class="success"
+                type="button"
+                ng-click="exportJson()"
+                ng-disabled="!testData.length"
+				ng-if="fileLoaded">
+          Save JSON Audit Database
+        </button>
+
+        <button class="success"
+                type="button"
+                ng-click="exportCsv()"
+                ng-disabled="!testData.length"
+				ng-if="fileLoaded">
+          Export CSV Results Table
+        </button>
+
+        <button class="success"
+                type="button"
+                ng-click="exportHtml()"
+                ng-disabled="!testData.length"
+				ng-if="fileLoaded">
+          Export HTML Summary Report
+        </button>
+
+        <button class="danger"
+                type="button"
+                ng-click="resetWorkspace()"
+				ng-if="fileLoaded">
+          Wipe Workspace / Clear Board
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" ng-if="testData.length">
+    <div class="panel-header"
+         role="button"
+         tabindex="0"
+         ng-click="toggle('tester')"
+         ng-keydown="key($event,'tester')"
+         ng-attr-aria-expanded="{{sections.tester}}">
+      <span>2. Trusted Tester Information</span>
+      <span>{{sections.tester ? '▲' : '▼'}}</span>
+    </div>
+
+    <div class="panel-content" ng-show="sections.tester">
+      <div class="grid">
+        <div class="group">
+          <label>First Name<span class="required">*</span></label>
+          <input ng-model="meta.generalInformation.trustedTesterInformation['Trusted tester first name']">
+        </div>
+
+        <div class="group">
+          <label>Last Name<span class="required">*</span></label>
+          <input ng-model="meta.generalInformation.trustedTesterInformation['trusted tester last name']">
+        </div>
+
+        <div class="group">
+          <label>Email<span class="required">*</span></label>
+          <input type="email"
+                 ng-model="meta.generalInformation.trustedTesterInformation['trusted tester email']">
+        </div>
+
+        <div class="group">
+          <label>ID or Credentials<span class="required">*</span></label>
+          <input ng-model="meta.generalInformation.trustedTesterInformation['trusted tester test ID']">
+        </div>
+
+        <div class="group">
+          <label>Company<span class="required">*</span></label>
+          <input ng-model="meta.generalInformation.trustedTesterInformation['Company name']">
+        </div>
+
+        <div class="group full">
+          <label>Testing Scope<span class="required">*</span></label>
+          <textarea maxlength="2000"
+                    ng-model="meta.generalInformation.trustedTesterInformation['Testing scope']"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" ng-if="testData.length">
+    <div class="panel-header"
+         role="button"
+         tabindex="0"
+         ng-click="toggle('product')"
+         ng-keydown="key($event,'product')"
+         ng-attr-aria-expanded="{{sections.product}}">
+      <span>3. Product and Environment Details</span>
+      <span>{{sections.product ? '▲' : '▼'}}</span>
+    </div>
+
+    <div class="panel-content" ng-show="sections.product">
+      <h2>Product Information</h2>
+
+      <div class="grid">
+        <div class="group">
+          <label>Product Name<span class="required">*</span></label>
+          <input ng-model="meta.generalInformation.productInformation['Product name']">
+        </div>
+
+        <div class="group">
+          <label>Product Version<span class="required">*</span></label>
+          <input ng-model="meta.generalInformation.productInformation['Product version']">
+        </div>
+
+        <div class="group">
+          <label>Vendor or Product Owner</label>
+          <input ng-model="meta.generalInformation.productInformation['Vendor/product owner']">
+        </div>
+
+        <div class="group">
+          <label>Product Type</label>
+          <select ng-model="meta.generalInformation.productInformation['Product type']">
+            <option value="">Select product type</option>
+            <option>custom web page</option>
+            <option>COTS</option>
+            <option>GOTS</option>
+            <option>Software</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="group full">
+          <label>Product Location or URL</label>
+          <input ng-model="meta.generalInformation.productInformation['product location/url']">
+        </div>
+
+        <div class="group full">
+          <label>Product Description</label>
+          <textarea maxlength="2000"
+                    ng-model="meta.generalInformation.productInformation['Product description']"></textarea>
+        </div>
+      </div>
+
+      <h2>Testing Environment</h2>
+
+      <div class="grid">
+        <div class="group">
+          <label>Compatibility View</label>
+          <select ng-model="meta.generalInformation.testEnvironment['Browser compatibility view']">
+            <option value="">Select compatibility view</option>
+            <option>turned on</option>
+            <option>turned off</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label>Browser</label>
+          <select ng-model="meta.generalInformation.testEnvironment['browser type']">
+            <option value="">Select browser</option>
+            <option>Chrome</option>
+            <option>Edge</option>
+            <option>Firefox</option>
+            <option>Safari</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label>Browser Version</label>
+          <input ng-model="meta.generalInformation.testEnvironment['corresponding browser version']">
+        </div>
+
+        <div class="group">
+          <label>Operating System</label>
+          <select ng-model="meta.generalInformation.testEnvironment['Operating system']">
+            <option value="">Select operating system</option>
+            <option>Windows</option>
+            <option>Mac</option>
+            <option>Linux</option>
+            <option>Unix</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label>OS Version</label>
+          <input ng-model="meta.generalInformation.testEnvironment['corresponding versions']">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" ng-if="testData.length">
+    <div class="panel-header"
+         role="button"
+         tabindex="0"
+         ng-click="toggle('results')"
+         ng-keydown="key($event,'results')"
+         ng-attr-aria-expanded="{{sections.results}}">
+      <span>4. Section 508 Test Results</span>
+      <span>{{sections.results ? '▲' : '▼'}}</span>
+    </div>
+
+    <div class="panel-content" ng-show="sections.results">
+      <div class="alert" ng-if="hasWarning">
+        One or more test results are not selected.
+      </div>
+
+      <div class="timestamp" ng-if="lastSavedTime">
+        Workspace Last Saved: {{lastSavedTime}}
+      </div>
+
+      <div class="filters">
+        <div class="filter">
+          <label>Filter by Test Result</label>
+          <select ng-model="filters.testResult">
+            <option value="">Select result filter</option>
+            <option>PASS</option>
+            <option>FAIL</option>
+            <option>DNA</option>
+            <option>NOT TESTED</option>
+          </select>
+        </div>
+
+        <div class="filter">
+          <label>Search Test Conditions</label>
+          <input type="search"
+                 ng-model="filters.conditionKeyword"
+                 ng-model-options="{debounce:250}"
+                 placeholder="Enter a keyword">
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" ng-model="showOptionalColumns">
+          Show WCAG SC and Remediation Details
+        </label>
+      </div>
+
+      <div class="table-container"
+           ng-class="{'optional-visible':showOptionalColumns}">
+        <table>
+          <colgroup>
+            <col class="col-issue">
+            <col class="col-id">
+            <col class="col-name">
+            <col class="col-condition">
+            <col class="col-result">
+            <col class="col-comments">
+            <col class="col-browser">
+            <col class="col-location">
+            <col class="col-image">
+            <col class="col-wcag">
+            <col class="col-remediation">
+            <col class="col-global">
+            <col class="col-actions">
+          </colgroup>
+
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Test ID</th>
+              <th>Test Name</th>
+              <th>Test Condition</th>
+              <th>Test Result</th>
+              <th>Comments</th>
+              <th>Browser</th>
+              <th>Location</th>
+              <th>Screenshot</th>
+              <th ng-if="showOptionalColumns">WCAG SC</th>
+              <th ng-if="showOptionalColumns">Remediation Details</th>
+              <th>Global</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr ng-repeat="row in getFilteredRows() track by row._rowId">
+              <td><strong>{{row['issue no']}}</strong></td>
+              <td><span class="test-id">{{row.testID}}</span></td>
+              <td><span class="tag">{{row['test name']}}</span></td>
+              <td><div class="condition">{{row['test condition']}}</div></td>
+
+              <td>
+                <select ng-model="row['test result']"
+                        ng-change="onResultChange(row)">
+                  <option value="">Select test result</option>
+                  <option ng-if="canUseDNA(row)" value="DNA">DNA</option>
+                  <option ng-if="canUsePassFail(row)" value="PASS">PASS</option>
+                  <option ng-if="canUsePassFail(row)" value="FAIL">FAIL</option>
+                  <option value="NOT TESTED">NOT TESTED</option>
                 </select>
-            </div>
+              </td>
 
-            <div class="control-group" style="flex-direction: row; align-items: flex-end; gap: 10px;">
-                <button type="button" ng-click="saveAsJson()">Save JSON</button>
-                <button type="button" ng-click="saveAsCsv()">Save CSV</button>
-                <button type="button" ng-click="saveAsHtml()">Export HTML Report</button>
-            </div>
+              <td>
+                <textarea rows="2"
+                          maxlength="2000"
+                          ng-model="row.comments"
+                          placeholder="Observations"></textarea>
+              </td>
+
+              <td>
+                <select ng-model="row['browser type']">
+                  <option value="">Select browser</option>
+                  <option>Chrome</option>
+                  <option>Edge</option>
+                  <option>Firefox</option>
+                  <option>Safari</option>
+                </select>
+              </td>
+
+              <td>
+                <input ng-model="row.location"
+                       placeholder="URL / XPath / Element ID">
+              </td>
+
+              <td>
+                <div ng-if="showImageField(row)">
+                  <div class="file">
+                    <span class="tag">Choose Image</span>
+                    <input type="file"
+                           accept="image/png,image/jpeg,image/gif,image/webp"
+                           image-file-change="row">
+                  </div>
+
+                  <div ng-if="row.screenshot">
+                    <button class="thumbnail-button"
+                            type="button"
+                            ng-click="openImageWindow(row.screenshot)"
+                            aria-label="Open screenshot in a new tab">
+                      <img class="thumbnail"
+                           ng-src="{{row.screenshot}}"
+                           alt="Screenshot thumbnail">
+                    </button>
+
+                    <button class="danger small"
+                            type="button"
+                            ng-click="clearScreenshot(row)">
+                      Remove Image
+                    </button>
+                  </div>
+                </div>
+              </td>
+
+              <td ng-if="showOptionalColumns">
+                <span class="tag">{{row.WCAGSC || ''}}</span>
+              </td>
+
+              <td ng-if="showOptionalColumns">
+                <textarea rows="2"
+                          maxlength="2000"
+                          ng-model="row['Remediation details']"
+                          ng-disabled="row['test result'] !== 'FAIL'"
+                          placeholder="Required for FAIL states"></textarea>
+              </td>
+
+              <td>
+                <select ng-model="row['Global issue']">
+                  <option value="">Select</option>
+                  <option>False</option>
+                  <option>True</option>
+                </select>
+              </td>
+
+              <td>
+                <div class="row-actions">
+                  <button class="primary small"
+                          type="button"
+                          ng-click="addChildIssue(row)">
+                    + Child
+                  </button>
+
+                  <button class="danger small"
+                          type="button"
+                          ng-if="row.isChild"
+                          ng-click="removeChildIssue(row)">
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+	 <div class="panel-content">
+      <h2>Submit an issue </h2>
+      <p>       
+		 Please report any issues with this tool using the link provided here: <a href="./resources/instruction-manual.docx"> Submit an Issue </a> 
+      </p> </div>
+  </section>
+
+  <section class="panel"
+           ng-if="testData.length && hasFailures">
+    <div class="panel-header"
+         role="button"
+         tabindex="0"
+         ng-click="toggle('impact')"
+         ng-keydown="key($event,'impact')"
+         ng-attr-aria-expanded="{{sections.impact}}">
+      <span>5. Impact Analysis Summary</span>
+      <span>{{sections.impact ? '▲' : '▼'}}</span>
+    </div>
+
+    <div class="panel-content" ng-show="sections.impact">
+      <div class="impact-grid">
+        <div class="impact-card vision"
+             ng-if="impactSummary.vision.failedIDs.length">
+          <div class="impact-count">{{impactSummary.vision.count}}</div>
+          <h3>Vision Group</h3>
+          <ul>
+            <li ng-repeat="id in impactSummary.vision.failedIDs">
+              Failed test: {{id}}
+            </li>
+          </ul>
         </div>
 
-        <!-- Accessible polite live region to alert screen reader users of asynchronous changes -->
-        <div aria-live="polite" class="sr-only">{{statusMessage}}</div>
-
-        <div style="overflow-x: auto;">
-            <table id="reportTable" ng-if="testData.length > 0">
-                <caption>Interactive Section 508 Evaluation Results</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Issue No</th>
-                        <th scope="col">Test ID</th>
-                        <th scope="col">Test Name</th>
-                        <th scope="col" style="width: 20%;">Test Condition</th>
-                        <th scope="col">Test Result</th>
-                        <th scope="col">Comments</th>
-                        <th scope="col">Browser</th>
-                        <th scope="col">Location</th>
-                        <th scope="col" style="min-width: 120px;">Screenshot</th>
-                        <th scope="col">Global</th>
-                        <th scope="col">Draft</th>
-                        <th scope="col" style="min-width: 100px;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr ng-repeat="row in testData | filter:customFilter track by $index" ng-class="{'child-row': isChildRow(row)}">
-                        <td>{{ row['issue no'] }}</td>
-                        <td><strong>{{ row['testID'] }}</strong></td>
-                        <td>{{ row['test name'] }}</td>
-                        <td>{{ row['test condition'] }}</td>
-
-                        <!-- Form controls dynamically generate unique labels mapped to unique element IDs inside table cells -->
-                        <td>
-                            <label for="result-{{$index}}" class="sr-only">Test result for {{row['testID']}} row {{$index}}</label>
-                            <select id="result-{{$index}}" class="editable-input" ng-model="row['test result']">
-                                <option value="[PLACEHOLDER: PASS/FAIL/DNA/NOT TESTED]">-- Select --</option>
-                                <option value="PASS">PASS</option>
-                                <option value="FAIL">FAIL</option>
-                                <option value="DNA">DNA</option>
-                                <option value="NOT TESTED">NOT TESTED</option>
-                            </select>
-                        </td>
-                        <td>
-                            <label for="comments-{{$index}}" class="sr-only">Comments for {{row['testID']}} row {{$index}}</label>
-                            <textarea id="comments-{{$index}}" class="editable-input" ng-model="row['comments']" rows="2"></textarea>
-                        </td>
-                        <td>
-                            <label for="browser-{{$index}}" class="sr-only">Browser type for {{row['testID']}} row {{$index}}</label>
-                            <input type="text" id="browser-{{$index}}" class="editable-input" ng-model="row['browser type']">
-                        </td>
-                        <td>
-                            <label for="location-{{$index}}" class="sr-only">Element location for {{row['testID']}} row {{$index}}</label>
-                            <input type="text" id="location-{{$index}}" class="editable-input" ng-model="row['location']">
-                        </td>
-
-                        <!-- Embedded Base64 screenshot handlers -->
-                        <td style="text-align: center;">
-                            <div ng-if="hasImage(row)">
-                                <img ng-src="{{row['screenshot']}}" class="img-preview" alt="Screenshot evidence for Test ID {{row['testID']}}">
-                                <button type="button" class="btn-remove" ng-click="removeImage(row)" aria-label="Remove screenshot for {{row['testID']}}">Remove Image</button>
-                            </div>
-                            <div ng-if="!hasImage(row)">
-                                <input type="file" id="img-upload-{{$index}}" accept="image/png, image/jpeg, image/jpg" style="display:none;" on-read-file="importImage($fileContent, row)">
-                                <button type="button" class="btn-img" ng-click="triggerClick('img-upload-' + $index)" aria-label="Upload screenshot image for {{row['testID']}}">Add Image</button>
-                                <span class="sr-only" ng-if="!hasImage(row)">No screenshot uploaded.</span>
-                            </div>
-                        </td>
-
-                        <td>
-                            <label for="global-{{$index}}" class="sr-only">Global issue categorization for {{row['testID']}}</label>
-                            <select id="global-{{$index}}" class="editable-input" ng-model="row['Global issue']">
-                                <option value="[PLACEHOLDER: True/False]">--</option>
-                                <option value="True">True</option>
-                                <option value="False">False</option>
-                            </select>
-                        </td>
-
-                        <td>
-                            <label for="draft-{{$index}}" class="sr-only">Draft categorizer for {{row['testID']}}</label>
-                            <select id="draft-{{$index}}" class="editable-input" ng-model="row['draft']">
-                                <option value="[PLACEHOLDER: True/False]">--</option>
-                                <option value="True">True</option>
-                                <option value="False">False</option>
-                            </select>
-                        </td>
-
-                        <td>
-                            <button type="button" class="btn-child" ng-click="addChildIssue(row)" aria-label="Add child row below Test ID {{row['testID']}}">+ Child</button>
-                            <button type="button" class="btn-remove" ng-if="isChildRow(row)" ng-click="removeChildIssue(row)" aria-label="Delete child row under Test ID {{row['testID']}}">Remove</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p ng-if="testData.length === 0" style="padding: 20px; font-weight: bold; text-align: center;">
-                Please load your baseline JSON or CSV file to begin testing.
-            </p>
+        <div class="impact-card hearing"
+             ng-if="impactSummary.hearing.failedIDs.length">
+          <div class="impact-count">{{impactSummary.hearing.count}}</div>
+          <h3>Hearing Group</h3>
+          <ul>
+            <li ng-repeat="id in impactSummary.hearing.failedIDs">
+              Failed test: {{id}}
+            </li>
+          </ul>
         </div>
-    </main>
+
+        <div class="impact-card cognitive"
+             ng-if="impactSummary.cognitive.failedIDs.length">
+          <div class="impact-count">{{impactSummary.cognitive.count}}</div>
+          <h3>Cognitive and Reading Group</h3>
+          <ul>
+            <li ng-repeat="id in impactSummary.cognitive.failedIDs">
+              Failed test: {{id}}
+            </li>
+          </ul>
+        </div>
+
+        <div class="impact-card photo"
+             ng-if="impactSummary.photo.failedIDs.length">
+          <div class="impact-count">{{impactSummary.photo.count}}</div>
+          <h3>Photosensitivity Group</h3>
+          <ul>
+            <li ng-repeat="id in impactSummary.photo.failedIDs">
+              Failed test: {{id}}
+            </li>
+          </ul>
+        </div>
+
+        <div class="impact-card mobility"
+             ng-if="impactSummary.mobility.failedIDs.length">
+          <div class="impact-count">{{impactSummary.mobility.count}}</div>
+          <h3>Mobility Group</h3>
+          <ul>
+            <li ng-repeat="id in impactSummary.mobility.failedIDs">
+              Failed test: {{id}}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+	
+  </section>
+  
+  
+</div>
 </body>
 </html>
