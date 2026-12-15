@@ -1,0 +1,1297 @@
+{
+  "generalInformation": {
+    "trustedTesterInformation": {
+      "Trusted tester first name": "[First Name]",
+      "trusted tester last name": "[Last Name]",
+      "trusted tester email": "[Email Address]",
+      "trusted tester test ID": "[ID / Credentials]",
+      "Company name": "[Company Name]",
+      "Testing scope": "[Scope / Page Sets / Boundaries]"
+    },
+    "productInformation": {
+      "Product name": "[Product Name]",
+      "Product version": "[Version Number]",
+      "Vendor/product owner": "[Vendor / Owner Name]",
+      "Product type": "[custom web page / COTS / GOTS / Software / Other]",
+      "product location/url": "[Target URL / Installation Path]",
+      "Product description": "[Product Description / Functional Context]"
+    },
+    "testEnvironment": {
+      "Browser compatibility view": "[turned on/turned off]",
+      "browser type": "[edge/firefox/chrome/safari]",
+      "corresponding browser version": "[Browser Build Version]",
+      "Operating system": "[Window/Mac/Linux/Unix/Other]",
+      "corresponding versions": "[OS Build Version]"
+    }
+  },
+  "evaluationResults": [
+    {
+      "issue no": 1,
+      "testID": "1.A",
+      "test name": "alt-version-conformant",
+      "test condition": "The identified version passes all applicable Test Conditions in this test process.",
+      "WCAGSC": "Con.1 Conformance Requirement 1 (Level A)",
+      "test result": "[PASS/FAIL/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "Without Perception of Color",
+        "Without Hearing",
+        "With Limited Hearing",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 2,
+      "testID": "1.B",
+      "test name": "alt-version-equivalent",
+      "test condition": "The identified version is up to date with the same information and functionality.",
+      "WCAGSC": "Con.1 Conformance Requirement 1 (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "Without Perception of Color",
+        "Without Hearing",
+        "With Limited Hearing",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 3,
+      "testID": "1.C",
+      "test name": "alt-version-access",
+      "test condition": "The mechanism to reach the accessible equivalent version from the non-conforming page is accessible.",
+      "WCAGSC": "Con.1 Conformance Requirement 1 (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "Without Perception of Color",
+        "Without Hearing",
+        "With Limited Hearing",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 4,
+      "testID": "1.D",
+      "test name": "non-interference",
+      "test condition": "Content in the non-conforming version(s) meets Conformance Requirement 5.",
+      "WCAGSC": "Con.5 Conformance Requirement 5 (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities",
+        "Photosensitive Seizure Disorders"
+      ]
+    },
+    {
+      "issue no": 5,
+      "testID": "2.A",
+      "test name": "1.4.2-audio-control",
+      "test condition": "The user can pause, stop, or control the volume of audio content that plays automatically.",
+      "WCAGSC": "1.4.2 Audio Control (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Hearing",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 6,
+      "testID": "2.B",
+      "test name": "2.2.2-blinking-moving-scrolling",
+      "test condition": "The user can pause, stop, or hide moving, blinking, or scrolling content.",
+      "WCAGSC": "2.2.2 Pause, Stop, Hide (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 7,
+      "testID": "2.C",
+      "test name": "2.2.2-auto-updating",
+      "test condition": "The user can pause, stop, hide, or control the frequency of automatically updating content.",
+      "WCAGSC": "2.2.2 Pause, Stop, Hide (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 8,
+      "testID": "2.D",
+      "test name": "4.1.2-change-notify-auto",
+      "test condition": "The page provides notification of each automatic update/change in content.",
+      "WCAGSC": "4.1.2 Name, Role, Value (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    },
+    {
+      "issue no": 9,
+      "testID": "3.A",
+      "test name": "2.3.1-flashing",
+      "test condition": "If NO flashing content is found, then this Test Condition DOES NOT APPLY (DNA). If flashing content IS found, then this test should be recorded as NOT TESTED.",
+      "WCAGSC": "2.3.1 Three Flashes or Below Threshold (Level A)",
+      "test result": "[DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Photosensitive Seizure Disorders",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 10,
+      "testID": "4.A",
+      "test name": "2.1.1-keyboard-access",
+      "test condition": "All functionality can be accessed and executed using only the keyboard.",
+      "WCAGSC": "2.1.1 Keyboard (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    },
+    {
+      "issue no": 11,
+      "testID": "4.B",
+      "test name": "2.1.1-no-keystroke-timing",
+      "test condition": "Individual keystrokes do not require specific timings for activation of functionality.",
+      "WCAGSC": "2.1.1 Keyboard (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    },
+    {
+      "issue no": 12,
+      "testID": "4.C",
+      "test name": "2.1.2-no-keyboard-trap",
+      "test condition": "There is no keyboard trap.",
+      "WCAGSC": "2.1.2 No Keyboard Trap (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    },
+    {
+      "issue no": 13,
+      "testID": "4.D",
+      "test name": "2.4.7-focus-visible",
+      "test condition": "A visible indication of focus is provided when focus is on the interface component.",
+      "WCAGSC": "2.4.7 Focus Visible (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 14,
+      "testID": "4.E",
+      "test name": "3.2.1-on-focus",
+      "test condition": "When an interface component receives focus, it does not initiate an unexpected change of context.",
+      "WCAGSC": "3.2.1 On Focus (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 15,
+      "testID": "4.F",
+      "test name": "2.4.3-focus-order-meaning",
+      "test condition": "The focus order preserves the meaning and operability of the web page.",
+      "WCAGSC": "2.4.3 Focus Order (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 16,
+      "testID": "5.A",
+      "test name": "3.3.2-label-provided",
+      "test condition": "Visual labels or instructions are provided for form elements.",
+      "WCAGSC": "3.3.2 Labels or Instructions (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 17,
+      "testID": "5.B",
+      "test name": "2.4.6-label-descriptive",
+      "test condition": "Each visual form label is sufficiently descriptive.",
+      "WCAGSC": "2.4.6 Headings and Labels (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 18,
+      "testID": "5.C",
+      "test name": "1.3.1-programmatic-label",
+      "test condition": "The combination of the accessible name, accessible description, and other programmatic associations (e.g., table column and/or row associations) describes each input field and includes all relevant instructions and cues (textual and graphical).",
+      "WCAGSC": "1.3.1 Info and Relationships (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 19,
+      "testID": "5.D",
+      "test name": "3.2.2-on-input",
+      "test condition": "Changing field values/selections (e.g., entering data in a text field, changing a radio button selection) does NOT initiate an unexpected change of context.",
+      "WCAGSC": "3.2.2 On Input (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 20,
+      "testID": "5.E",
+      "test name": "4.1.2-change-notify-form",
+      "test condition": "The page provides notification of each form-related change in content. (Note: Obsolete in v5.1.3)",
+      "WCAGSC": "4.1.2 Name, Role, Value (Level A)",
+      "test result": "[DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    },
+    {
+      "issue no": 21,
+      "testID": "5.F",
+      "test name": "3.3.1-error-identification",
+      "test condition": "The item in error is identified in text and sufficiently described to the user in text.",
+      "WCAGSC": "3.3.1 Error Identification (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "Without Perception of Color",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 22,
+      "testID": "5.G",
+      "test name": "3.3.3-error-suggestion",
+      "test condition": "Guidance (e.g., suggestion for corrected input) is provided about how to correct errors for form fields.",
+      "WCAGSC": "3.3.3 Error Suggestion (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 23,
+      "testID": "5.H",
+      "test name": "3.3.4-error-prevention",
+      "test condition": "The web page allows the user to check, reverse, and/or confirm submission.",
+      "WCAGSC": "3.3.4 Error Prevention (Legal, Financial, Data) (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 24,
+      "testID": "6.A",
+      "test name": "2.4.4-link-purpose",
+      "test condition": "The purpose of each link can be determined from any combination of the link text, accessible name, accessible description, and/or programmatically determined link context.",
+      "WCAGSC": "2.4.4 Link Purpose (In Context) (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 25,
+      "testID": "6.B",
+      "test name": "4.1.2-change-notify-links",
+      "test condition": "The page provides notification of each change in content that is the result of interaction with a link. (Note: Obsolete in v5.1.3)",
+      "WCAGSC": "4.1.2 Name, Role, Value (Level A)",
+      "test result": "[DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    },
+    {
+      "issue no": 26,
+      "testID": "7.A",
+      "test name": "1.1.1-meaningful-image-name",
+      "test condition": "The accessible name and accessible description for a meaningful image provides an equivalent description of the image.",
+      "WCAGSC": "1.1.1 Non-text Content (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision"
+      ]
+    },
+    {
+      "issue no": 27,
+      "testID": "7.B",
+      "test name": "1.1.1-decorative-image",
+      "test condition": "There is no accessible name and accessible description for a decorative image.",
+      "WCAGSC": "1.1.1 Non-text Content (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision"
+      ]
+    },
+    {
+      "issue no": 28,
+      "testID": "7.C",
+      "test name": "1.1.1-decorative-background-image",
+      "test condition": "The background image is not the only means used to convey important information.",
+      "WCAGSC": "1.1.1 Non-text Content (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision"
+      ]
+    },
+    {
+      "issue no": 29,
+      "testID": "7.D",
+      "test name": "1.1.1-captcha-alternative",
+      "test condition": "Alternative forms of CAPTCHA are provided.",
+      "WCAGSC": "1.1.1 Non-text Content (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "Without Hearing",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 30,
+      "testID": "7.E",
+      "test name": "1.4.5-image-of-text",
+      "test condition": "The image of text cannot be replaced by text or is customizable.",
+      "WCAGSC": "1.4.5 Images of Text (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 31,
+      "testID": "8.A",
+      "test name": "2.2.1-timing-adjustable",
+      "test condition": "The user can turn off, adjust, or extend the time limit.",
+      "WCAGSC": "2.2.1 Timing Adjustable (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "Without Hearing",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 32,
+      "testID": "9.A",
+      "test name": "2.4.1-bypass-function",
+      "test condition": "A keyboard-accessible method is provided to bypass repetitive content.",
+      "WCAGSC": "2.4.1 Bypass Blocks (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    },
+    {
+      "issue no": 33,
+      "testID": "9.B",
+      "test name": "3.2.3-consistent-navigation",
+      "test condition": "Each navigational element occurs in the same relative order with regard to other repeated components on each web page where it appears.",
+      "WCAGSC": "3.2.3 Consistent Navigation (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 34,
+      "testID": "9.C",
+      "test name": "3.2.4-consistent-identification",
+      "test condition": "The accessible name and description is consistent for components that perform the same function.",
+      "WCAGSC": "3.2.4 Consistent Identification (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 35,
+      "testID": "10.A",
+      "test name": "2.4.6-heading-purpose",
+      "test condition": "Each heading describes the topic or purpose of its content.",
+      "WCAGSC": "2.4.6 Headings and Labels (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 36,
+      "testID": "10.B",
+      "test name": "1.3.1-heading-determinable",
+      "test condition": "Each programmatically determinable heading is a visual heading and each visual heading is programmatically determinable.",
+      "WCAGSC": "1.3.1 Info and Relationships (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 37,
+      "testID": "10.C",
+      "test name": "1.3.1-heading-level",
+      "test condition": "Programmatic heading levels logically match the visual heading presentation within the heading structure.",
+      "WCAGSC": "1.3.1 Info and Relationships (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 38,
+      "testID": "10.D",
+      "test name": "1.3.1-list-type",
+      "test condition": "All visually apparent lists are programmatically identified according to their type.",
+      "WCAGSC": "1.3.1 Info and Relationships (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 39,
+      "testID": "11.A",
+      "test name": "3.1.1-page-language-defined",
+      "test condition": "The default human language of each web page can be programmatically determined.",
+      "WCAGSC": "3.1.1 Language of Page (Level A)",
+      "test result": "[PASS/FAIL/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 40,
+      "testID": "11.B",
+      "test name": "3.1.2-part-language-defined",
+      "test condition": "The human language for any content segment that differs from the default human language of the page can be programmatically determined.",
+      "WCAGSC": "3.1.2 Language of Parts (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 41,
+      "testID": "12.A",
+      "test name": "2.4.2-page-title-defined",
+      "test condition": "A <title> element is defined for the web page.",
+      "WCAGSC": "2.4.2 Page Titled (Level A)",
+      "test result": "[PASS/FAIL/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 42,
+      "testID": "12.B",
+      "test name": "2.4.2-page-title-purpose",
+      "test condition": "The <title> element identifies the contents or purpose of the web page.",
+      "WCAGSC": "2.4.2 Page Titled (Level A)",
+      "test result": "[PASS/FAIL/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 43,
+      "testID": "12.C",
+      "test name": "4.1.2-frame-title",
+      "test condition": "Each <frame> has a title attribute that describes its content.",
+      "WCAGSC": "4.1.2 Name, Role, Value (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    },
+    {
+      "issue no": 44,
+      "testID": "12.D",
+      "test name": "4.1.2-iframe-name",
+      "test condition": "The combination of accessible name and description for each <iframe> describes its content.",
+      "WCAGSC": "4.1.2 Name, Role, Value (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    },
+    {
+      "issue no": 45,
+      "testID": "13.A",
+      "test name": "1.4.1-color-meaning",
+      "test condition": "Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element.",
+      "WCAGSC": "1.4.1 Use of Color (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "Without Perception of Color"
+      ]
+    },
+    {
+      "issue no": 46,
+      "testID": "13.B",
+      "test name": "1.3.3-sensory-info",
+      "test condition": "Instructions provided for understanding and operating content do not rely solely on sensory characteristics of components, such as shape, color, size, visual location, orientation, or sound.",
+      "WCAGSC": "1.3.3 Sensory Characteristics (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "Without Perception of Color",
+        "Without Hearing",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 47,
+      "testID": "13.C",
+      "test name": "1.4.3-contrast",
+      "test condition": "The visual presentation of text and images of text have sufficient contrast.",
+      "WCAGSC": "1.4.3 Contrast (Minimum) (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "With Limited Vision",
+        "Without Perception of Color"
+      ]
+    },
+    {
+      "issue no": 48,
+      "testID": "14.A",
+      "test name": "1.3.1-table-identification",
+      "test condition": "Each data table has programmatic markup to identify it as a table.",
+      "WCAGSC": "1.3.1 Info and Relationships (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 49,
+      "testID": "14.B",
+      "test name": "1.3.1-cell-header-association",
+      "test condition": "All data cells are programmatically associated with relevant headers.",
+      "WCAGSC": "1.3.1 Info and Relationships (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 50,
+      "testID": "14.C",
+      "test name": "1.3.1-layout-table-structure",
+      "test condition": "The layout table DOES NOT designate the layout table using ARIA role='table' AND DOES NOT include table header structure and relationship elements and/or associated attributes.",
+      "WCAGSC": "1.3.1 Info and Relationships (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 51,
+      "testID": "15.A",
+      "test name": "1.3.2-content-order-meaning-CSS-position",
+      "test condition": "The reading order of the content (in context) is correct and the meaning of the content (in context) is preserved without CSS positioning.",
+      "WCAGSC": "1.3.2 Meaningful Sequence (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 52,
+      "testID": "16.A",
+      "test name": "1.2.1-audio-transcript-text",
+      "test condition": "A text-based alternative is provided for audio-only content that provides an accurate and complete representation of the audio-only content.",
+      "WCAGSC": "1.2.1 Audio-only and Video-only (Prerecorded) (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Hearing",
+        "With Limited Hearing"
+      ]
+    },
+    {
+      "issue no": 53,
+      "testID": "16.B",
+      "test name": "1.2.1-video-alternative-equivalent",
+      "test condition": "The video-only content information is also available through an equivalent text or audio alternative.",
+      "WCAGSC": "1.2.1 Audio-only and Video-only (Prerecorded) (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision"
+      ]
+    },
+    {
+      "issue no": 54,
+      "testID": "17.A",
+      "test name": "1.2.2-captions-equivalent",
+      "test condition": "The synchronized media provides accurate captions for the audio content.",
+      "WCAGSC": "1.2.2 Captions (Prerecorded) (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Hearing",
+        "With Limited Hearing"
+      ]
+    },
+    {
+      "issue no": 55,
+      "testID": "17.B",
+      "test name": "1.2.5-audio-description-equivalent",
+      "test condition": "The synchronized media provides an equivalent soundtrack (combination of narration and audio descriptions) for the video content.",
+      "WCAGSC": "1.2.5 Audio Description (Prerecorded) (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision"
+      ]
+    },
+    {
+      "issue no": 56,
+      "testID": "17.C",
+      "test name": "1.2.4-captions-live-equivalent",
+      "test condition": "The live synchronized media provides accurate captions for the audio content.",
+      "WCAGSC": "1.2.4 Captions (Live) (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Hearing",
+        "With Limited Hearing"
+      ]
+    },
+    {
+      "issue no": 57,
+      "testID": "17.D",
+      "test name": "503.4-caption-controls",
+      "test condition": "The media player provides user controls for closed captions.",
+      "WCAGSC": "Section 508 503.4 (Section 508)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Hearing",
+        "With Limited Hearing"
+      ]
+    },
+    {
+      "issue no": 58,
+      "testID": "17.E",
+      "test name": "503.4-description-controls",
+      "test condition": "The media player provides user controls for audio descriptions.",
+      "WCAGSC": "Section 508 503.4 (Section 508)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision"
+      ]
+    },
+    {
+      "issue no": 59,
+      "testID": "17.F",
+      "test name": "503.4.1-caption-control-level",
+      "test condition": "User controls for captions are provided at the same menu level as the user controls for volume or program selection.",
+      "WCAGSC": "Section 508 503.4.1 (Section 508)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Hearing",
+        "With Limited Hearing"
+      ]
+    },
+    {
+      "issue no": 60,
+      "testID": "17.G",
+      "test name": "503.4.2-description-control-level",
+      "test condition": "User controls for audio descriptions are provided at the same menu level as the user controls for volume or program selection.",
+      "WCAGSC": "Section 508 503.4.2 (Section 508)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision"
+      ]
+    },
+    {
+      "issue no": 61,
+      "testID": "18.A",
+      "test name": "1.4.4-resize-text",
+      "test condition": "There is a mechanism to resize, scale, or zoom in on the text to at least 200% of its original size without loss of content or functionality.",
+      "WCAGSC": "1.4.4 Resize Text (Level A)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "With Limited Vision"
+      ]
+    },
+    {
+      "issue no": 62,
+      "testID": "19.A",
+      "test name": "2.4.5-multiple-ways",
+      "test condition": "There are two or more ways to locate a web page within a set of web pages.",
+      "WCAGSC": "2.4.5 Multiple Ways (Level AA)",
+      "test result": "[PASS/FAIL/DNA/NOT TESTED]",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation",
+        "With Limited Language, Cognitive, and Learning Abilities"
+      ]
+    },
+    {
+      "issue no": 63,
+      "testID": "20.A",
+      "test name": "4.1.1-parsing",
+      "test condition": "This test should be recorded as NOT TESTED.",
+      "WCAGSC": "4.1.1 Parsing (Level A)",
+      "test result": "NOT TESTED",
+      "comments": "[Comments/Notes]",
+      "browser type": "[Chrome/Edge/Firefox]",
+      "location": "[URL/XPath/Element Location]",
+      "screenshot": "[Path to Screenshot]",
+      "Remediation details": "",
+      "Global issue": "[True/False]",
+      "draft": "[True/False]",
+      "disability impact": [
+        "Without Vision",
+        "With Limited Vision",
+        "With Limited Manipulation"
+      ]
+    }
+  ]
+}
