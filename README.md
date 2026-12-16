@@ -14,7 +14,7 @@ The Section 508 Insight Dashboard is a browser based for importing, reviewing, e
 3)Select and upload either the standard template or a valid custom file that you created or prepared for editing. <br />
 4. Complete or update all required fields.
 5. After all required fields are completed, select the appropriate option to save or export the test results as a JSON, CSV, or HTML file.
-6.  The exported file will be saved to your local machine, typically in the **Downloads** folder.
+6. The exported file will be saved to your local machine, typically in the **Downloads** folder.
 
    - **JSON** and **CSV** files can be used for additional editing or reporting.
    - **HTML** files provide a user-friendly format for reviewing results.
