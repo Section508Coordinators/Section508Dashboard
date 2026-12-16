@@ -24,7 +24,7 @@ The Section 508 Insight Dashboard is a browser based for importing, reviewing, e
    - **JSON**, to preserve the results for future editing
    - **HTML**, for convenient viewing
 
-8. For detailed guidance, select [Instructions](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsection508coordinators.github.io%2FSection508Dashboard%2Fresources%2Finstruction-manual.docx&wdOrigin=BROWSELINK) to access the accessible PDF training manual.
+8. For detailed guidance, select [Instructions](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsection508coordinators.github.io%2FSection508Dashboard%2Fresources%2Finstruction-manual.docx&wdOrigin=BROWSELINK) .
 
 
 ## Versioning
