@@ -28,8 +28,8 @@ The Section 508 Insight Dashboard is a browser based for importing, reviewing, e
 
 
 ## Versioning
-You can access the latest version at [GitHub](https://github.com/Section508Coordinators/Section508Dashboard). Feel free to contribute. 
-**[Submit Section508Dashboard Issue](https://forms.cloud.microsoft/g/fZUe90mdLN?origin=lprLink)**
+You can access the latest version at [GitHub](https://github.com/Section508Coordinators/Section508Dashboard). Feel free to contribute. </br>
+For **Section 508 Insight Dashboard (SID)** Report issues: **[here](https://forms.cloud.microsoft/g/fZUe90mdLN?origin=lprLink)**
 
 ## Authors
 
