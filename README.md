@@ -11,7 +11,7 @@ The Section 508 Insight Dashboard is a browser based for importing, reviewing, e
 ## Instructions
 1. Open [Section508InsightDashboard](https://section508coordinators.github.io/Section508Dashboard/) using Microsoft Edge, or Google Chrome or Firefox for best experience. <br />
 2. Select **'Import JSON Audit Database'** or **'Import CSV Audit Results Table'** to create or edit test results. 
-3)Select and upload either the standard template or a valid custom file that you created or prepared for editing. <br />
+3. Select and upload either the standard template or a valid custom file that you created or prepared for editing. <br />
 4. Complete or update all required fields.
 5. After all required fields are completed, select the appropriate option to save or export the test results as a JSON, CSV, or HTML file.
 6. The exported file will be saved to your local machine, typically in the **Downloads** folder.
